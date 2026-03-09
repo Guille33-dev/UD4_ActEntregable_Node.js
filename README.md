@@ -66,6 +66,6 @@ npm test
 
 ## OpenAPI Specification (UD4)
 
-Se incluye el documento OAS para el CRUD de `Author` en:
+El documento es:
 
 - `openapi-authors.yaml`

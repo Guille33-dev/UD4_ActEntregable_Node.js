@@ -1,0 +1,177 @@
+openapi: 3.0.3
+info:
+  title: API Biblioteca - Authors
+  version: 1.0.0
+  description: Especificación OpenAPI para las operaciones CRUD del modelo Author.
+servers:
+  - url: http://localhost:3000
+paths:
+  /authors:
+    get:
+      summary: Listar autores
+      tags: [Authors]
+      responses:
+        '200':
+          description: Lista de autores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Author'
+    post:
+      summary: Crear autor
+      tags: [Authors]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorInput'
+      responses:
+        '201':
+          description: Autor creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '400':
+          description: Error de validación
+  /authors/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        description: ObjectId del autor
+        schema:
+          type: string
+    get:
+      summary: Obtener autor por ID
+      tags: [Authors]
+      responses:
+        '200':
+          description: Autor encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '400':
+          description: ID inválido
+        '404':
+          description: Autor no encontrado
+    put:
+      summary: Actualizar autor
+      tags: [Authors]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorUpdateInput'
+      responses:
+        '200':
+          description: Autor actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Author'
+        '400':
+          description: ID inválido o error de validación
+        '404':
+          description: Autor no encontrado
+    delete:
+      summary: Eliminar autor
+      tags: [Authors]
+      responses:
+        '200':
+          description: Autor eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Autor eliminado correctamente.
+        '400':
+          description: ID inválido
+        '404':
+          description: Autor no encontrado
+components:
+  schemas:
+    Author:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 66b95ccf18f0eb5a8a3d1f20
+        name:
+          type: string
+          example: Gabriel Garcia Marquez
+        country:
+          type: string
+          example: Colombia
+        status:
+          type: string
+          enum: [activo, retirado]
+          example: activo
+        birthDate:
+          type: string
+          format: date-time
+          example: 1927-03-06T00:00:00.000Z
+        isAwarded:
+          type: boolean
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    AuthorInput:
+      type: object
+      required: [name, birthDate]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: Isabel Allende
+        country:
+          type: string
+          minLength: 2
+          maxLength: 80
+          default: Desconocido
+          example: Chile
+        status:
+          type: string
+          enum: [activo, retirado]
+          default: activo
+          example: activo
+        birthDate:
+          type: string
+          format: date-time
+          example: 1942-08-02T00:00:00.000Z
+        isAwarded:
+          type: boolean
+          default: false
+          example: true
+    AuthorUpdateInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        country:
+          type: string
+          minLength: 2
+          maxLength: 80
+        status:
+          type: string
+          enum: [activo, retirado]
+        birthDate:
+          type: string
+          format: date-time
+        isAwarded:
+          type: boolean
